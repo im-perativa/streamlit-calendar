@@ -19,7 +19,7 @@ jobs:
       - name: Install Python Poetry
         uses: abatilo/actions-poetry@v2.1.0
         with:
-          poetry-version: 1.5.1
+          poetry-version: 1.8.5
       - name: Configure Poetry
         shell: bash
         run: python -m poetry config virtualenvs.in-project true
@@ -44,7 +44,7 @@ jobs:
       - name: Install Python Poetry
         uses: abatilo/actions-poetry@v2.1.0
         with:
-          poetry-version: 1.5.1
+          poetry-version: 1.8.5
       - name: Build Frontend
         working-directory: ./streamlit_calendar/frontend
         run: |
