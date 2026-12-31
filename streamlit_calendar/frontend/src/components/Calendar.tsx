@@ -72,6 +72,7 @@ type Props = ComponentProps<{
 const CalendarFC: React.FC<Props> = ({
   args: { events, options, custom_css, callbacks, license_key },
 }) => {
+  const wrapperRef = useRef<HTMLDivElement>(null)
   const calendarRef = useRef<FullCalendar>(null)
 
   const getViewValue = (view: ViewApi): ViewValue => ({
@@ -211,10 +212,21 @@ const CalendarFC: React.FC<Props> = ({
 
   React.useEffect(() => {
     Streamlit.setFrameHeight()
+
+    // A hidden tab can mount with zero height. Report the calendar's actual
+    // height when it becomes visible and whenever its layout changes.
+    const wrapper = wrapperRef.current
+    if (!wrapper || typeof ResizeObserver === "undefined") return
+
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width > 0) Streamlit.setFrameHeight()
+    })
+    observer.observe(wrapper)
+    return () => observer.disconnect()
   }, [])
 
   return (
-    <FullCalendarWrapper $customCSS={custom_css}>
+    <FullCalendarWrapper ref={wrapperRef} $customCSS={custom_css}>
       <FullCalendar
         ref={calendarRef}
         plugins={ENABLED_PLUGINS}
